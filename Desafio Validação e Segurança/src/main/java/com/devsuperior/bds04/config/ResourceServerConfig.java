@@ -25,7 +25,7 @@ import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
 @EnableMethodSecurity
 public class ResourceServerConfig {
 
-	@Value("${cors.origins}")
+@Value("${cors.origins}")
 	private String corsOrigins;
 
 	@Bean
@@ -83,5 +83,5 @@ public class ResourceServerConfig {
 				new CorsFilter(corsConfigurationSource()));
 		bean.setOrder(Ordered.HIGHEST_PRECEDENCE);
 		return bean;
-	}*/
+}*/
 }

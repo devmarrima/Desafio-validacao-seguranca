@@ -5,6 +5,7 @@ import java.time.LocalDate;
 
 import com.devsuperior.bds04.entities.Event;
 
+import jakarta.validation.constraints.FutureOrPresent;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.PastOrPresent;
@@ -17,11 +18,11 @@ public class EventDTO implements Serializable {
 	@Size(min = 02, max = 100, message = "O campo deve ter 02 a 100 caracteres")
 	@NotBlank(message = "Campo requerido")
 	private String name;
-	@NotNull(message = "Date is required")
-	@PastOrPresent(message = "The date cannot be in the future")
+	@NotNull(message = "Campo requerido")
+	@FutureOrPresent(message = "A data do evento não pode ser passada")
 	private LocalDate date;
 	private String url;
-	@NotNull(message = "Cidade não pode ser nula")
+	@NotNull(message = "Campo requerido")
 	private Long cityId;
 
 	public EventDTO() {
